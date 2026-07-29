@@ -1,0 +1,618 @@
+/* ============================================================
+   DELOS COFFEE HOUSE — HOJA DE ESTILOS
+   Paleta: fondo crema (#FCF7E6), texto verde oscuro (#57615E),
+   gris verdoso secundario (#B4B4AF) y acento verde casi negro (#2B2C27).
+   Tipografía: Cormorant Garamond (títulos) + Jost (cuerpo).
+   ============================================================ */
+
+/* ---------- 1. Variables de diseño ---------- */
+:root {
+    --color-bg: #FCF7E6;
+    --color-primary: #57615E;
+    --color-secondary: #B4B4AF;
+    --color-accent: #2B2C27;
+
+    --font-heading: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Jost', Arial, sans-serif;
+
+    --container-width: 1120px;
+    --radius-pill: 999px;
+    --radius-card: 0.75rem;
+    --transition-base: 0.25s ease;
+}
+
+/* ---------- 2. Reset básico ---------- */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- 3. Base tipográfica y de página ---------- */
+body {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+    font-family: var(--font-body), sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading), serif;
+    color: var(--color-accent);
+    line-height: 1.15;
+    margin: 0 0 0.6em;
+}
+
+h1 {
+    font-size: clamp(2.75rem, 6vw, 4.75rem);
+    font-weight: 600;
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 500;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+p {
+    margin: 0 0 1em;
+    font-size: 1rem;
+    font-weight: 300;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+blockquote {
+    margin: 0;
+}
+
+/* ---------- 4. Layout: contenedor y secciones ---------- */
+.section {
+    padding: 5rem 1.5rem;
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+.section--accent {
+    background-color: var(--color-accent);
+    box-shadow: 0 0 0 100vmax var(--color-accent);
+    clip-path: inset(0 -100vmax);
+    color: var(--color-bg);
+}
+
+.section--accent h1,
+.section--accent h2,
+.section--accent h3 {
+    color: var(--color-bg);
+}
+
+.section--accent .menu-category-title {
+    color: var(--color-bg);
+    border-bottom-color: var(--color-secondary);
+}
+
+.section--accent .link-arrow {
+    color: var(--color-bg);
+    border-bottom-color: var(--color-bg);
+}
+
+.section-lede {
+    max-width: 60ch;
+    font-size: 1.05rem;
+}
+
+/* ---------- 5. Header y navegación ---------- */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.5rem clamp(1.5rem, 5vw, 3rem);
+    border-bottom: 1px solid var(--color-secondary);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+}
+
+.brand-logo {
+    height: 54px;
+    width: auto;
+}
+
+.main-nav .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    list-style: none;
+}
+
+.nav-link {
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    opacity: 0.65;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid transparent;
+    transition: opacity var(--transition-base), border-color var(--transition-base);
+}
+
+.nav-link:hover {
+    opacity: 1;
+}
+
+.nav-link[aria-current="page"] {
+    opacity: 1;
+    border-bottom-color: var(--color-primary);
+}
+
+/* ---------- 6. Hero (portada de Inicio) ---------- */
+.hero {
+    position: relative;
+    min-height: 78vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-media {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+}
+
+.hero-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(43, 44, 39, 0.88) 0%, rgba(43, 44, 39, 0.4) 45%, rgba(43, 44, 39, 0.15) 100%);
+}
+
+.hero-logo {
+    height: 200px;
+    padding: 1rem;
+    width: auto;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-caption {
+    display: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    padding: clamp(2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3rem);
+    color: var(--color-bg);
+    max-width: 46rem;
+    text-align: center;
+}
+
+.hero-title {
+    color: var(--color-bg);
+    margin: 0;
+}
+
+.hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--color-bg);
+    max-width: 34ch;
+    margin: 0;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* ---------- 7. Botones y links de acción ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9em 2em;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.btn-primary {
+    background-color: var(--color-bg);
+    color: var(--color-primary);
+    border: 1px solid var(--color-bg);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--color-bg);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--color-bg);
+    border: 1px solid rgba(252, 247, 230, 0.6);
+}
+
+.btn-ghost:hover {
+    background-color: rgba(252, 247, 230, 0.15);
+}
+
+.link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-primary);
+    padding-bottom: 0.15em;
+    transition: gap var(--transition-base);
+}
+
+.link-arrow::after {
+    content: "→";
+}
+
+.link-arrow:hover {
+    gap: 0.65em;
+}
+
+/* ---------- 8. Tarjetas de servicios y valores ---------- */
+.card-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.service-card {
+    padding: 1.75rem;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-card);
+    color: var(--color-bg);
+}
+
+.service-card h3 {
+    color: var(--color-bg);
+}
+
+.value-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    margin-top: 2.5rem;
+}
+
+.value-card {
+    padding: 1.75rem;
+    background-color: var(--color-accent);
+    border-radius: var(--radius-card);
+    color: var(--color-bg);
+}
+
+.value-card h3 {
+    color: var(--color-bg);
+}
+
+/* ---------- 8b. "Nosotros": presentación en grid con áreas nombradas ---------- */
+.about-grid {
+    display: grid;
+    grid-template-areas:
+        "texto"
+        "imagen";
+    gap: 2.5rem;
+    align-items: end;
+}
+
+.about-texto {
+    grid-area: texto;
+}
+
+.about-imagen {
+    grid-area: imagen;
+    margin: 0;
+}
+
+.about-imagen .figure-img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+}
+
+/* ---------- 9. Información de contacto ---------- */
+.info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.info-row {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-secondary);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-label {
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 0.5rem;
+}
+
+.info-value {
+    font-size: 1.05rem;
+}
+
+/* ---------- 10. Carta / menú ---------- */
+.menu-category {
+    margin-bottom: 2.25rem;
+}
+
+.menu-category-title {
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    border-bottom: 1px solid var(--color-secondary);
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.menu-list {
+    list-style: none;
+}
+
+.menu-list li {
+    font-family: var(--font-heading), serif;
+    font-size: 1.2rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px dashed var(--color-secondary);
+}
+
+.menu-list li:last-child {
+    border-bottom: none;
+}
+
+/* ---------- 11. Figuras e imágenes de contenido ---------- */
+.figure {
+    margin: 2.5rem 0 0;
+}
+
+.figure-img {
+    border-radius: var(--radius-card);
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.figure-img--short {
+    width: auto;
+    max-width: 100%;
+    max-height: 360px;
+    margin: 0;
+}
+
+.figure-caption {
+    display: none;
+}
+
+/* ---------- 12. Galería ---------- */
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    margin-top: 2.5rem;
+}
+
+.gallery-figure {
+    flex: 0 1 16rem;
+    margin: 0;
+}
+
+.gallery-figure .figure-img {
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* ---------- 12b. Galería tipo Pinterest (masonry) ---------- */
+.masonry {
+    columns: 1;
+    column-gap: 1.5rem;
+}
+
+.masonry .figure {
+    margin: 0 0 1.5rem;
+    break-inside: avoid;
+}
+
+@media (min-width: 640px) {
+    .masonry {
+        columns: 2;
+    }
+}
+
+@media (min-width: 1000px) {
+    .masonry {
+        columns: 3;
+    }
+}
+
+/* ---------- 13. Cita / testimonio ---------- */
+.testimonial {
+    margin-top: 1.5rem;
+    padding: 2rem clamp(1.5rem, 4vw, 3rem);
+    background-color: var(--color-accent);
+    border-radius: var(--radius-card);
+    color: var(--color-bg);
+}
+
+.testimonial-text {
+    font-family: var(--font-heading), serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--color-bg);
+    margin: 0 0 0.75rem;
+}
+
+.testimonial-attr {
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-bg);
+    opacity: 0.7;
+}
+
+/* ---------- 14. Footer ---------- */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    padding: 3rem clamp(1.5rem, 5vw, 3rem) 2.5rem;
+}
+
+.site-footer p {
+    color: var(--color-bg);
+}
+
+.footer-copy {
+    font-size: 0.8rem;
+    opacity: 0.8;
+    margin: 0;
+}
+
+.social-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.social-link {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-bg);
+    opacity: 0.75;
+    border-bottom: 1px solid transparent;
+    transition: opacity var(--transition-base), border-color var(--transition-base);
+}
+
+.social-link:hover {
+    opacity: 1;
+    border-color: var(--color-bg);
+}
+
+/* ---------- 15. Responsive ---------- */
+@media (max-width: 640px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        min-height: 90vh;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+}
+
+/* ---------- 16. CSS Grid + Media Queries (Mobile-first) ---------- */
+
+/* Breakpoint tablet */
+@media (min-width: 700px) {
+    .card-grid,
+    .value-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Breakpoint desktop */
+@media (min-width: 1024px) {
+    .card-grid,
+    .value-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .about-grid {
+        grid-template-areas: "texto imagen";
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+    }
+}
